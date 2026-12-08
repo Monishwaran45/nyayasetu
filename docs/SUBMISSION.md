@@ -9,6 +9,7 @@ qualify for a welfare scheme and where to apply. It refers legal disputes to fre
 Aadhaar scams.
 
 ## Links
+- GitHub (code, data, results): https://github.com/Monishwaran45/nyayasetu
 - Hugging Face: https://huggingface.co/Helllbos/nyayasetu-qwen3.5-4b
 - Kaggle model: https://www.kaggle.com/models/hellboyyy/nyayasetu-qwen35-4b
 - Demo notebook: https://www.kaggle.com/code/hellboyyy/nyayasetu-demo-government-schemes-in-en-hi-ta
@@ -85,6 +86,7 @@ Results on 309 held-out questions:
 - Format compliance +7.5
 - Hindi eligibility accuracy +10.2
 
+Code and data: https://github.com/Monishwaran45/nyayasetu
 Open weights:
 - Hugging Face: https://huggingface.co/Helllbos/nyayasetu-qwen3.5-4b
 - Kaggle: https://www.kaggle.com/models/hellboyyy/nyayasetu-qwen35-4b

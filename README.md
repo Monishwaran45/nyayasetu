@@ -1,10 +1,3 @@
----
-license: apache-2.0
-language: [en, hi, ta]
-tags: [adaption, government-schemes, india, legal-aid, multilingual]
-pretty_name: NyayaSetu project (code, data, evaluation)
----
-
 # NyayaSetu: Government Schemes & Citizen-Rights Assistant (en / hi / ta)
 
 **NyayaSetu** ("bridge to justice") is a fine-tuned Qwen3.5-4B model. It tells Indian citizens:
@@ -22,6 +15,7 @@ Adaptive Data built and translated the dataset, and AutoScientist trained the mo
 |---|---|
 | Model (Hugging Face) | [Helllbos/nyayasetu-qwen3.5-4b](https://huggingface.co/Helllbos/nyayasetu-qwen3.5-4b) |
 | Model (Kaggle) | [hellboyyy/nyayasetu-qwen35-4b](https://www.kaggle.com/models/hellboyyy/nyayasetu-qwen35-4b) |
+| Code & data (GitHub) | [Monishwaran45/nyayasetu](https://github.com/Monishwaran45/nyayasetu) |
 | Base model | [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) |
 | Method | LoRA (r 16) chosen by AutoScientist, 3 iterations |
 | Training data | 2,588 instruction pairs, 16 schemes and rights, 3 languages |

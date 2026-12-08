@@ -126,4 +126,4 @@ tok = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-4B")
 - Not for collecting personal identifiers (Aadhaar, bank details, OTP).
 
 ## Reproduce
-See `README.md` and `scripts/evaluate.py`.
+Code, data, test set and raw predictions: https://github.com/Monishwaran45/nyayasetu
