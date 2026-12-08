@@ -1,0 +1,36 @@
+scheme,url,file,status,bytes,fetched_at
+pm_kisan,https://pmkisan.gov.in/,page_0.txt,ok,66723,2026-12-08T00:02:49
+pm_kisan,https://pmkisan.gov.in/Documents/ADDITIONAL-FAQ-IN-RESPECTIVE-OF-THE-PM2.pdf,ADDITIONAL-FAQ-IN-RESPECTIVE-OF-THE-PM2.pdf,ok,45928,2026-12-08T00:02:49
+pm_kisan,https://pmkisan.gov.in/Documents/FAQPMKISAN.PDF,FAQPMKISAN.PDF,ok,162389,2026-12-08T00:02:49
+pm_kisan,https://pmkisan.gov.in/Documents/OPERATIONAL GUIDELINES.pdf,OPERATIONAL_GUIDELINES.pdf,ok,472012,2026-12-08T00:02:49
+pm_kisan,https://pmkisan.gov.in/Documents/OperationalGuidelinesManipur.PDF,OperationalGuidelinesManipur.PDF,ok,309231,2026-12-08T00:02:49
+pmay,https://pmaymis.gov.in/,page_0.txt,ok,64213,2026-12-08T00:02:49
+pmay,https://pmay-urban.gov.in/uploads/guidelines/62381c744c188-Updated-guidelines-of-PMAY-U.pdf,62381c744c188-Updated-guidelines-of-PMAY-U.pdf,ok,5279301,2026-12-08T00:02:49
+pmay,https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf,Guidelines-English_Book_Final.pdf,ok,6702111,2026-12-08T00:02:49
+pm_ujjwala,https://pmuy.gov.in/about.html,page_0.txt,ok,37206,2026-12-08T00:02:49
+pm_mudra,https://www.mudra.org.in/,page_0.txt,ok,150570,2026-12-08T00:02:49
+pm_mudra,https://www.mudra.org.in/faq,page_1.txt,ok,166073,2026-12-08T00:02:49
+pm_mudra,https://financialservices.gov.in/index.php/pradhan-mantri-mudra-yojana-pmmy,page_2.txt,ok,76185,2026-12-08T00:02:49
+pm_mudra,https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf,doc202648842601.pdf,ok,936293,2026-12-08T00:02:49
+free_legal_aid,https://nalsa.gov.in/legal-aid,page_0.txt,ok,136400,2026-12-08T00:02:49
+rti,https://rtionline.gov.in/,page_0.txt,ok,20645,2026-12-08T00:02:49
+rti,https://rtionline.gov.in/faq.php,page_1.txt,ok,30562,2026-12-08T00:02:49
+rti,https://www.heavyindustries.gov.in/sites/default/files/2023-10/rti_act_2005.pdf,rti_act_2005.pdf,ok,538720,2026-12-08T00:02:49
+mgnrega,https://nrega.dord.gov.in/,page_0.txt,ok,190196,2026-12-08T00:02:49
+mgnrega,https://nrega.dord.gov.in/writereaddata/Data/NMMS_FAQ.pdf,,error: 404 Client Error: Not Found for url: https://nrega.dord.gov.in/writereaddata/Data/NMMS_FAQ.pdf,0,2026-12-08T00:02:49
+mgnrega,https://nregaplus.nic.in/Netnrega/Data/GeoMGNREGA_FAQ_English_22Nov2016.pdf,,error: too large or not a PDF,0,2026-12-08T00:02:49
+mgnrega,https://nregaplus.nic.in/Netnrega/Data/GeoMGNREGA_FAQ_Hindi_25Nov2016.pdf,GeoMGNREGA_FAQ_Hindi_25Nov2016.pdf,ok,8233311,2026-12-08T00:02:49
+mgnrega,https://nregaplus.nic.in/Netnrega/WriteReaddata/Circulars/VRP_TraningManual.pdf,,error: too large or not a PDF,0,2026-12-08T00:02:49
+pm_vishwakarma,https://pmvishwakarma.gov.in/,page_0.txt,ok,125401,2026-12-08T00:02:49
+pm_vishwakarma,https://pmvishwakarma.gov.in/cdn/MiscFiles/eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf,eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf,ok,11140167,2026-12-08T00:02:49
+standup_india,https://www.standupmitra.in/,page_0.txt,ok,240969,2026-12-08T00:02:49
+nsp_scholarships,https://scholarships.gov.in/,page_0.txt,ok,110289,2026-12-08T00:02:49
+nsp_scholarships,https://scholarships.gov.in/public/FAQ/DNO_SNO_FAQs_21122023_updated.pdf,DNO_SNO_FAQs_21122023_updated.pdf,ok,672209,2026-12-08T00:02:49
+pm_sym_maandhan,https://maandhan.in/,page_0.txt,ok,88291,2026-12-08T00:02:49
+pm_sym_maandhan,https://csc.gov.in/notification/FAQ%20PMSYM.PDF,FAQ_20PMSYM.PDF,ok,546951,2026-12-08T00:02:49
+pm_jay,https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2022/05/2022051092.pdf,2022051092.pdf,ok,3560550,2026-12-08T00:02:49
+pm_jay,https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2024/11/20241104222942183.pdf,20241104222942183.pdf,ok,6061402,2026-12-08T00:02:49
+atal_pension,https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy,page_0.txt,ok,491848,2026-12-08T00:02:49
+atal_pension,https://pfrda.org.in/web/pfrda/w/faqs/atal-pension-yojana,page_1.txt,ok,572124,2026-12-08T00:02:49
+atal_pension,https://www.pfrda.org.in/documents/33652/307349/APY%20Subscriber%20Information%20Brochure%20English,APY_20Subscriber_20Information_20Brochure_20English.pdf,ok,194662,2026-12-08T00:02:49
+sukanya_samriddhi,https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=89,page_0.txt,ok,138813,2026-12-08T00:02:49

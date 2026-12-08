@@ -1,0 +1,9 @@
+.env
+*.env
+out/
+build/
+.claude/
+__pycache__/
+*.pyc
+/preds_*.jsonl
+results/**/data/
