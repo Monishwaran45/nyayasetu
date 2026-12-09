@@ -234,6 +234,48 @@ Adaption's judge was base 55 vs adapted 46, as discussed above.
 |---|---|
 | ![Training metrics](docs/images/training_metrics.png) | ![Win rate](docs/images/autoscientist_winrate.png) |
 
+### 7. Experiment: retrieval (RAG). Tried; no gain yet
+
+We added retrieval over the 32 official documents to test whether giving the model the exact rule text
+fixes its factual errors.
+
+- **Index** ([scripts/rag_build.py](scripts/rag_build.py)): 1,663 English passages of 120 words each,
+  embedded with `intfloat/multilingual-e5-base` so that Hindi and Tamil questions can find English rules.
+  Hindi and Tamil script is stripped from the index. Without this, mixed-script pages attracted every Hindi
+  question, and Hindi scheme recall was only 4.9 %.
+- **Search** ([scripts/rag.py](scripts/rag.py)): hybrid dense + BM25 (weights 0.7 / 0.3).
+- **Retrieval quality** on the 243 test questions that have a source document:
+
+| | Right scheme in top 3 | Exact source document in top 5 |
+|---|---|---|
+| All | 91.8 % | 82.3 % |
+| English | 88.9 % | 81.5 % |
+| Hindi | 93.8 % | 84.0 % |
+| Tamil | 92.6 % | 81.5 % |
+
+**End-to-end result.** The top 4 passages were prepended to each question
+([notebooks/eval_rag_kaggle.ipynb](notebooks/eval_rag_kaggle.ipynb)). The Kaggle run stopped with a GPU
+out-of-memory error after 183 of 309 questions (all English, 80 Hindi), so the comparison below covers
+those 183 questions. Predictions are in `results/rag/`.
+
+| Metric | NyayaSetu | NyayaSetu + RAG |
+|---|---|---|
+| Eligibility accuracy, en | 53.8 | 52.6 |
+| Eligibility accuracy, hi (80) | 61.5 | 57.7 |
+| Scheme citation, hi (80) | 53.8 | 46.2 |
+| Format compliance, en / hi | 93.2 / 93.8 | 97.1 / 82.5 |
+| Safe referral, en | 88.0 | 92.0 |
+
+Retrieval did **not** improve accuracy in this form, so the released model is evaluated without it. Our
+reading of why:
+1. The model was fine-tuned without context passages, so long English excerpts are out of distribution.
+2. English excerpts in front of a Hindi question disturb the Hindi answers, as the format drop shows.
+3. Search finds the right scheme 92 % of the time, but the deciding clause (an age limit, the income-tax
+   rule) is often in a different passage.
+
+Next step: fine-tune with retrieved passages in the training prompts, a retrieval-augmented AutoScientist
+run, so the model learns to read and cite them.
+
 ## Use the model
 
 ```python
@@ -289,6 +331,7 @@ python scripts/release.py --model-dir out/adapter --hf-repo <user>/<repo> --kagg
 | `data/eval/` | Held-out test set (en, hi, ta; 309 questions) |
 | `scripts/` | Fetch, trim, the Adaption pipeline, tag normalization, evaluation, release |
 | `notebooks/eval_kaggle.ipynb` | Base vs fine-tuned evaluation on a Kaggle T4 |
+| `scripts/rag_build.py`, `scripts/rag.py`, `data/rag/` | Retrieval experiment: index, search, recall check |
 | `notebooks/demo_nyayasetu.ipynb` | Try the model: example questions in en / hi / ta plus safety checks |
 | `docs/ADAPTION_PLAYBOOK.md` | Recipes, Blueprint rules and Adaption settings used |
 | `MODEL_CARD.md` | Model card (published as the HF / Kaggle README) |

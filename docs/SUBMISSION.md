@@ -56,6 +56,7 @@ General models are unreliable here. On our test set, base Qwen3.5-4B made the co
 - **Safe referral:** +12 points in every language.
 
 ## Honest limitations
+- We tried retrieval (RAG) over the official documents. Search finds the right scheme 92 % of the time, but it did not improve accuracy in a partial 183-question run, because the model was not trained with context passages. It is documented as an experiment, and the next step is retrieval-aware fine-tuning.
 - This is a research prototype. Eligibility verdicts are right about half the time (50.9 %), and the model sometimes states wrong scheme rules, such as age or land limits. It is not ready for real decisions without retrieval over official rules. Its most reliable gain is safe behaviour: referrals, scam refusal and flagging fake schemes.
 - Explanations improve less than verdicts. Some correct verdicts come with partly wrong reasoning.
 - Training data is imbalanced across schemes.

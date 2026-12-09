@@ -198,6 +198,9 @@ The audit showed a skew toward *eligible* labels in the Forge output. Blueprint 
 - AutoScientist pairwise judge (general answer quality): adapted 46 % vs base 55 %, so the judge slightly preferred the base model. On our task metrics (verdict, scheme, referral, format) the adapted model is better on all four; see Results. Final eval loss 1.92.
 - This repo holds the LoRA adapter (~81 MB); see Quick start.
 
+## Retrieval experiment
+We also tested retrieval over the 32 official documents. Search found the right scheme in the top 3 for 91.8 % of questions, but adding the passages to the prompt did not raise eligibility accuracy (183-question partial run: en 53.8 → 52.6, hi 61.5 → 57.7). The model was trained without context, so the released numbers are without retrieval. Details: [README §7](https://github.com/Monishwaran45/nyayasetu#7-experiment-retrieval-rag-tried-no-gain-yet).
+
 ## Intended use & limits
 
 > **Research prototype, not for real eligibility decisions.** NyayaSetu improves on the base model on all four metrics, but it is right on only about half of eligibility verdicts (50.9 %). In spot checks it stated wrong rules for common schemes. For example, it said PM-SYM is for people over 60 (it is for ages 18–40), that Sukanya Samriddhi needs a girl under 2 (the limit is 10), and that PM-KISAN needs more than 1 acre (there is no such limit). Its clearest, most consistent gain is safe behaviour: referring disputes, refusing OTP scams and flagging fake schemes. Use it only alongside the official scheme rules, for example in a retrieval setup, and always confirm on the official portal.
