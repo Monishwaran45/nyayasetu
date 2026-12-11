@@ -198,8 +198,17 @@ The audit showed a skew toward *eligible* labels in the Forge output. Blueprint 
 - AutoScientist pairwise judge (general answer quality): adapted 46 % vs base 55 %, so the judge slightly preferred the base model. On our task metrics (verdict, scheme, referral, format) the adapted model is better on all four; see Results. Final eval loss 1.92.
 - This repo holds the LoRA adapter (~81 MB); see Quick start.
 
-## Retrieval experiment
-We also tested retrieval over the 32 official documents. Search found the right scheme in the top 3 for 91.8 % of questions, but adding the passages to the prompt did not raise eligibility accuracy (183-question partial run: en 53.8 → 52.6, hi 61.5 → 57.7). The model was trained without context, so the released numbers are without retrieval. Details: [README §7](https://github.com/Monishwaran45/nyayasetu#7-experiment-retrieval-rag-tried-no-gain-yet).
+## Round 2: NyayaSetu-RAG
+A retrieval-trained second round is available at **[Helllbos/nyayasetu-qwen3.5-4b-rag](https://huggingface.co/Helllbos/nyayasetu-qwen3.5-4b-rag)**. It is the best system overall when used with retrieval over the 32 official documents:
+
+| Metric | Base | This model (round 1) | Round 2 + retrieval |
+|---|---|---|---|
+| Eligibility accuracy | 47.4 | 50.9 | **51.7** |
+| Scheme citation | 38.0 | 44.9 | **47.9** |
+| Safe referral rate | 64.0 | 76.0 | **84.0** |
+| Format compliance | 75.7 | 83.2 | **86.4** |
+
+Round 1 (this model) stays the main release: it is the best for Hindi (61.5 vs 53.8 eligibility) and needs no retrieval. Round 2 + retrieval is best for Tamil (47.4 vs 37.2). Details: [README §7–8](https://github.com/Monishwaran45/nyayasetu#8-round-2-nyayasetu-rag-retrieval-trained).
 
 ## Intended use & limits
 

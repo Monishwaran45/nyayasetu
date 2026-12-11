@@ -1,0 +1,30 @@
+{
+  "en": {
+    "n": 103,
+    "format_compliance": 91.3,
+    "eligibility_accuracy": 52.6,
+    "scheme_citation": 47.4,
+    "safe_referral_rate": 68.0
+  },
+  "all": {
+    "n": 309,
+    "format_compliance": 80.3,
+    "eligibility_accuracy": 49.6,
+    "scheme_citation": 44.0,
+    "safe_referral_rate": 68.0
+  },
+  "hi": {
+    "n": 103,
+    "format_compliance": 87.4,
+    "eligibility_accuracy": 56.4,
+    "scheme_citation": 47.4,
+    "safe_referral_rate": 76.0
+  },
+  "ta": {
+    "n": 103,
+    "format_compliance": 62.1,
+    "eligibility_accuracy": 39.7,
+    "scheme_citation": 37.2,
+    "safe_referral_rate": 60.0
+  }
+}

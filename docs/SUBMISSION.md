@@ -9,6 +9,7 @@ qualify for a welfare scheme and where to apply. It refers legal disputes to fre
 Aadhaar scams.
 
 ## Links
+- Round 2 + retrieval (best overall): https://huggingface.co/Helllbos/nyayasetu-qwen3.5-4b-rag
 - GitHub (code, data, results): https://github.com/Monishwaran45/nyayasetu
 - Hugging Face: https://huggingface.co/Helllbos/nyayasetu-qwen3.5-4b
 - Kaggle model: https://www.kaggle.com/models/hellboyyy/nyayasetu-qwen35-4b

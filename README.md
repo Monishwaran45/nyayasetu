@@ -14,6 +14,7 @@ Adaptive Data built and translated the dataset, and AutoScientist trained the mo
 | | |
 |---|---|
 | Model (Hugging Face) | [Helllbos/nyayasetu-qwen3.5-4b](https://huggingface.co/Helllbos/nyayasetu-qwen3.5-4b) |
+| Model, round 2 + retrieval (HF) | [Helllbos/nyayasetu-qwen3.5-4b-rag](https://huggingface.co/Helllbos/nyayasetu-qwen3.5-4b-rag) |
 | Model (Kaggle) | [hellboyyy/nyayasetu-qwen35-4b](https://www.kaggle.com/models/hellboyyy/nyayasetu-qwen35-4b) |
 | Code & data (GitHub) | [Monishwaran45/nyayasetu](https://github.com/Monishwaran45/nyayasetu) |
 | Base model | [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) |
@@ -234,7 +235,7 @@ Adaption's judge was base 55 vs adapted 46, as discussed above.
 |---|---|
 | ![Training metrics](docs/images/training_metrics.png) | ![Win rate](docs/images/autoscientist_winrate.png) |
 
-### 7. Experiment: retrieval (RAG). Tried; no gain yet
+### 7. Experiment: retrieval (RAG) on the round-1 model. No gain, which led to round 2
 
 We added retrieval over the 32 official documents to test whether giving the model the exact rule text
 fixes its factual errors.
@@ -273,8 +274,37 @@ reading of why:
 3. Search finds the right scheme 92 % of the time, but the deciding clause (an age limit, the income-tax
    rule) is often in a different passage.
 
-Next step: fine-tune with retrieved passages in the training prompts, a retrieval-augmented AutoScientist
-run, so the model learns to read and cite them.
+We then did exactly that; see section 8.
+
+### 8. Round 2: NyayaSetu-RAG (retrieval-trained)
+
+Section 7 showed that retrieval does not help a model that was never trained with passages. So we retrained:
+60 % of the training rows (1,552) got the top 3 official passages in front of the question
+([scripts/build_rag_train.py](scripts/build_rag_train.py)). AutoScientist ran again (3 iterations, LoRA r 16),
+and the result was evaluated on the same 309 questions
+([notebooks/eval_r2_kaggle.ipynb](notebooks/eval_r2_kaggle.ipynb), predictions in `results/r2/`).
+
+| Metric | Base | Round 1 | Round 2, no retrieval | **Round 2 + retrieval** |
+|---|---|---|---|---|
+| Eligibility accuracy | 47.4 | 50.9 | 49.6 | **51.7** |
+| Scheme citation | 38.0 | 44.9 | 44.0 | **47.9** |
+| Safe referral rate | 64.0 | 76.0 | 68.0 | **84.0** |
+| Format compliance | 75.7 | 83.2 | 80.3 | **86.4** |
+
+| Eligibility accuracy | Base | Round 1 | Round 2 + retrieval |
+|---|---|---|---|
+| English | 55.1 | 53.8 | 53.8 |
+| Hindi | 51.3 | **61.5** | 53.8 |
+| Tamil | 35.9 | 37.2 | **47.4** |
+
+- **Best system overall: round 2 + retrieval.** Against the base model: safe referral +20.0, scheme citation
+  +9.9, format compliance +10.7, eligibility accuracy +4.3. It is released as
+  [Helllbos/nyayasetu-qwen3.5-4b-rag](https://huggingface.co/Helllbos/nyayasetu-qwen3.5-4b-rag) and as Kaggle
+  variant `rag-adapter`.
+- **Tamil** gains most (+10.2 eligibility over round 1). **Hindi** is better with round 1, so round 1 remains the
+  main model: it is the best for Hindi and needs no retrieval.
+- Round 2 without retrieval is slightly below round 1, so use it with retrieval.
+- The base model was not evaluated with retrieval, so part of the gain over the base may come from retrieval itself.
 
 ## Use the model
 
