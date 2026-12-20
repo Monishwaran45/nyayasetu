@@ -70,6 +70,10 @@ How to read these results:
 - The base model was not evaluated with retrieval, so part of the gain over the base may come from retrieval
   itself rather than from the round-2 training.
 
+![All four systems on the four metrics](https://raw.githubusercontent.com/Monishwaran45/nyayasetu/main/docs/images/compare_overall.png)
+
+![By language](https://raw.githubusercontent.com/Monishwaran45/nyayasetu/main/docs/images/compare_by_language.png)
+
 ## How it was trained
 
 - **Data:** the same 2,588 NyayaSetu pairs as round 1, built with Adaption Adaptive Data (Forge, Blueprint,

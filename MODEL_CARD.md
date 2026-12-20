@@ -210,6 +210,10 @@ A retrieval-trained second round is available at **[Helllbos/nyayasetu-qwen3.5-4
 
 Round 1 (this model) stays the main release: it is the best for Hindi (61.5 vs 53.8 eligibility) and needs no retrieval. Round 2 + retrieval is best for Tamil (47.4 vs 37.2). Details: [README §7–8](https://github.com/Monishwaran45/nyayasetu#8-round-2-nyayasetu-rag-retrieval-trained).
 
+![All four systems on the four metrics](https://raw.githubusercontent.com/Monishwaran45/nyayasetu/main/docs/images/compare_overall.png)
+
+![By language](https://raw.githubusercontent.com/Monishwaran45/nyayasetu/main/docs/images/compare_by_language.png)
+
 ## Intended use & limits
 
 > **Research prototype, not for real eligibility decisions.** NyayaSetu improves on the base model on all four metrics, but it is right on only about half of eligibility verdicts (50.9 %). In spot checks it stated wrong rules for common schemes. For example, it said PM-SYM is for people over 60 (it is for ages 18–40), that Sukanya Samriddhi needs a girl under 2 (the limit is 10), and that PM-KISAN needs more than 1 acre (there is no such limit). Its clearest, most consistent gain is safe behaviour: referring disputes, refusing OTP scams and flagging fake schemes. Use it only alongside the official scheme rules, for example in a retrieval setup, and always confirm on the official portal.
